@@ -17,7 +17,7 @@ So what the person hands over decides the step. An agreement nobody has signed i
 
 Terms are lines, read in order. Each `take` line pays someone a percent or an amount out of what the lines before it left, and `rest` names who keeps what is left after the last line: the `agent` on a split, the `firm` when the agent is paid a salary or an amount a closing. Order records "off the top" and "after the split": a cut off the top is a line placed first with `of: "commission"`, and the same cut after the firm's split is that line placed after the firm's.
 
-- `to`: `firm`, `agent`, or `other` with a `name` (a franchise, a team lead). On a firm or agent line `name` is what the agreement calls the charge.
+- `to`: `firm`, `agent`, or `other` with a `name` (a franchise, a team lead). On a firm or agent line `name` is what the agreement calls the charge. An `other` line paid to a person at the firm (a team lead) also carries their user id as `userId`, and what it pays is then in that person's pay.
 - `feeType` and `amount`: `PERCENT` (20 means 20%) or `FLAT` dollars. `of` says what a percent is of: `rest`, what is left when the line runs, or `commission`, the whole of it.
 - `yearlyLimit`: the most the line takes in a cap year, which starts on `capYearStart` (MM-DD). A cap on what the firm keeps is a limit on the firm's line. Give that line an `id` so another line can refer to it.
 - `when`: the line runs only when every condition stated holds. `source` is who supplied the deal's client (`firm`, `team`, `own`). `afterLimitOf` and `untilLimitOf` name a line's `id` whose yearly limit has, or has not, been reached. `fromGross` and `untilGross` are the year's commission so far.
