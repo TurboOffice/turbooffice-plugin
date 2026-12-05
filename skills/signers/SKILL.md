@@ -21,4 +21,4 @@ A listing or buyer agreement takes its client seats from the deal's sellers or b
 
 The form's roles are the seats by default. A person the form has no line for can still be seated by role, and a field placed for that role gives the seat its line; a seat with no line when the draft is sent is left off. A seat that has already signed is not changed in place: the paper is pulled back and prepared again.
 
-Its tools: act_on_envelope, read_document, change_parties.
+Its tools: act_on_envelope, change_parties.
