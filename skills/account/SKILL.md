@@ -1,6 +1,6 @@
 ---
 name: account
-description: "In TurboOffice, your own account, not a deal: the plan, the trial and what it costs, who pays for it, what is limited, the setup still open (association forms such as GAR, a license, the AI assistant), and where in Settings each is changed — \"how much is it after the trial\", \"why can't I use the GA forms\""
+description: "In TurboOffice, your own account, not a deal: the plan, the trial and what it costs, who pays for it, what is limited, the setup still open (association forms such as GAR, a license, the AI assistant), your profile and the emails you get, and where in Settings each is changed — \"how much is it after the trial\", \"stop emailing me every signature\", \"why can't I use the GA forms\""
 ---
 
 The person's own account, not a deal or a document. get_account reads it: the plan their workspace is on and what it costs, when it charges, who manages its billing, and the setup still open for them, each with a link to the settings page that changes it. An answer about the plan comes from that read. A price, a day or a limit it does not state is not known here, and saying so is the answer.
@@ -14,6 +14,6 @@ What the person changes themselves is in Settings in the app:
 - Notifications: which emails they get.
 - Billing & plan: the plan, seats, the card, invoices and cancelling, for the admin of an agent's own workspace.
 
-None of these change through this connection: get_account gives the link, and the person opens it. A billing question the read cannot answer (a refund, a different price) is for the Turbo Office team at support@turbooffice.ai, or for the brokerage when the brokerage pays.
+act_on_account changes, at once, what the person may change about themselves here: one email they get, product updates and tips, or their name, title, city or phone. Its answer says what each was before. get_account lists each email with what it covers, so a request such as "stop emailing me every signature" is a change to the one email it names. Copies of paper they sign themselves are sent whatever these settings say. Everything else on the list above the person changes in Settings, from the link get_account gives: licenses, the brokerage's details, billing, sign-ins and the sign-in email. A billing question the read cannot answer (a refund, a different price) is for the Turbo Office team at support@turbooffice.ai, or for the brokerage when the brokerage pays.
 
-Its tools: get_account.
+Its tools: get_account, act_on_account.

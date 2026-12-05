@@ -15,7 +15,7 @@ Once a card is staged, the useful reply says what came in, whose paper it is and
 
 file_to_deal keeps a file on a deal without reading it, and moves a document filed on the wrong deal to the right one, where it can then be routed. With no deal yet, route_document on the thread the file is on finds the deal it belongs to, or proposes a new one as a card.
 
-Our buyers' signed offer that came in is recorded as our offer, out to the sellers. Getting it to the sellers is then one of two things: forwarding the paper as it is, which no tool here does, or collecting the sellers' signatures on the same paper with prepare_to_sign. When the person's words do not say which, ask.
+Our buyers' signed offer that came in is recorded as our offer, out to the sellers. Getting it to the sellers is then one of two things: forwarding the paper as it is, which no tool here does, or collecting the sellers' signatures on the same paper with prepare_to_sign. When the person's words do not say which, ask. The other side's offer, counter or amendment that came in signed by them is recorded as theirs, and the person's clients accept it by signing that same paper: once it is recorded, prepare_to_sign opens it for their signatures.
 
 A whole deal's folder is the migrate skill.
 
