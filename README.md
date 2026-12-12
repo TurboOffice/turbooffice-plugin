@@ -58,7 +58,9 @@ Tools can cause TurboOffice to email people.
   - a deal's clients are emailed that documents are on their deal page;
   - a signed copy of a contract is emailed to everyone on the contract;
   - a CMA report is emailed to a client;
-  - a person added to the firm's staff is emailed an invitation.
+  - a person added to the firm's staff is emailed an invitation;
+  - a contract is recorded from signed paper, which voids other paper of ours on the deal that can no longer be
+    signed. The signers of that paper are emailed that it was cancelled.
 - At once, with no card:
   - preparing a seller's disclosure emails each seller an invitation to fill it out, and where a listing is set to
     contact its clients, starting the listing does too;
@@ -72,7 +74,8 @@ Signing is done by you and your clients in TurboOffice. No tool signs for anyone
 
 - At once:
   - cancel an appointment, end a task, take back a note, take a teammate off a deal's team, remove a signer from a
-    draft, stop adding a person to the firm, decline an approval card. Each can be put back;
+    draft, stop adding a person to the firm. Each can be put back;
+  - decline an approval card. The card closes and nothing on it is done;
   - take a photo off a listing. It comes back only by adding it again;
   - archive a deal that has nothing out for signatures. Its unsent drafts are voided and its open tasks are
     cancelled. Taking the deal out of the archive does not bring the voided drafts back.
@@ -81,7 +84,8 @@ Signing is done by you and your clients in TurboOffice. No tool signs for anyone
   - end an offer, or turn down the other side's counteroffer or amendment;
   - take a buyer or seller off a deal, or remove a signer from paper that is out for signatures;
   - archive a deal with paper out for signatures. The paper is voided and its signers are told;
-  - record that a contract was terminated.
+  - record that a contract was terminated;
+  - record a contract. Other paper of ours on the deal that can no longer be signed is voided.
 
 ### Change access
 
