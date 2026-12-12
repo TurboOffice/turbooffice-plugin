@@ -41,6 +41,9 @@ photos, CMAs and your own account. For people who run a brokerage: its people an
   deal, a sale that closed outside TurboOffice recorded as a closed deal, an ended offer reopened, a file you give
   the assistant filed on a deal, and drafts of offers, counteroffers, amendments, agreements and forms with their
   signers and fields. Drafts are written by TurboOffice's own drafter.
+- At once, on finished paper: a draft made from a signed or filed paper's copy on file, to write on, and that draft
+  filed as the paper's copy on file. The earlier copy is kept and can be put back, nothing is sent, and the deal's
+  record does not change.
 - After you approve a card: what a signed paper does to a deal's record (a contract, an amendment, a termination),
   a deal's closing, a signature recorded as made outside TurboOffice, a correction to recorded terms, a change to a
   contract date, and a change of buyers or sellers.
