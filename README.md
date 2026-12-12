@@ -85,6 +85,8 @@ Signing is done by you and your clients in TurboOffice. No tool signs for anyone
 - At once: put someone from the brokerage on a deal's team, which lets them see the deal, or take them off.
 - After you approve a card: add a person to the firm's staff, which gives them a sign-in; add a buyer or seller to a
   deal; turn on TurboOffice's own emails to a deal's clients.
+- Your own account: the emails you get, your name, title, city, phone and a license's number change at once. Adding
+  a license is a card.
 - No tool changes billing, a sign-in, the sign-in email or the brokerage's details.
 
 ### Pay
