@@ -9,6 +9,8 @@ It needs the PDF. attach_file puts a file on a thread, and start_signing builds 
 
 Paper that matches no form arrives with no signing fields. When the person asked to get it signed, place them (the signers skill). When they only handed it over, say it has none.
 
+The people who sign see the document's name in the email and on the signed copy. Paper that matches no form is named from its own heading, or its file's name; rename_document gives it a better one, and a name the person gave stands.
+
 The answer names the roles that still need a signer. Third parties are added with act_on_envelope `change_signers`, from the name and email the person gives. Nothing is sent until act_on_envelope `review_and_send` stages the send as a card and the person approves it.
 
-Its tools: start_signing, act_on_envelope.
+Its tools: start_signing, mark_up, act_on_envelope.

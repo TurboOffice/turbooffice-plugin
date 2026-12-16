@@ -11,7 +11,7 @@ Turbo Office's read of a long or scanned paper can take longer than a call waits
 
 What the person said about the paper travels with it as `said`, in their words. The read takes it as their account, and says where the pages show otherwise.
 
-Once a card is staged, the useful reply says what came in, whose paper it is and which deal it belongs to, what the read saw (what changed, who signed, what is not yet bound), and what approving records. A correction, or a choice of deal, goes back with answer_proposal, which continues the same read; routing the file again starts a new one. `disposition: "file"` on answer_proposal is the person's word that paper a card would bind or prepare for signature is only to be kept on file. `disposition: "decline"` is their word that they do not want what a card proposes: the card closes with nothing done.
+Once a card is staged, the useful reply says what came in, whose paper it is and which deal it belongs to, what the read saw (what changed, who signed, what is not yet bound), and what approving records. A correction, or a choice of deal, goes back with answer_proposal, which continues the same read; routing the file again starts a new one. `disposition: "file"` on answer_proposal is the person's word that a card's paper is only to be kept on file, whatever the card proposes (bind, apply an amendment, terminate, prepare for signature): it is filed, the card closes, and nothing it proposed is done. `disposition: "decline"` is their word that they do not want what a card proposes: the card closes with nothing done.
 
 file_to_deal keeps a file on a deal without reading it, and moves a document filed on the wrong deal to the right one, where it can then be routed. With no deal yet, route_document on the thread the file is on finds the deal it belongs to, or proposes a new one as a card.
 
@@ -19,4 +19,4 @@ Our buyers' signed offer that came in is recorded as our offer, out to the selle
 
 A whole deal's folder is the migrate skill.
 
-Its tools: route_document, answer_proposal, file_to_deal.
+Its tools: route_document, propose_routing, answer_proposal, file_to_deal.

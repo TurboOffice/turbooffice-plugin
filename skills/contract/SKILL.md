@@ -15,7 +15,7 @@ start_change records the change as a proposal on the offer's chain and hands the
 
 - A counteroffer of ours replies to their pending counter. When their amendment is pending on a bound contract, `answers` says whether ours replies to it (it contends for the same terms) or stands beside it (independent terms). That is the person's call, and an amendment waits for it.
 - More than one amendment of ours can be out at once, and each applies in the order it is signed. A counteroffer of ours is one at a time.
-- An offer of ours that expired has two ways back. A counteroffer keeps the clients' signatures on the offer and asks them to sign one more page. withdraw_paper `recall` brings the whole offer back as a draft, to be signed again. When the person's words do not pick one, offer both.
+- An offer of ours that expired has two ways back. A counteroffer keeps the clients' signatures on the offer and asks them to sign one more page. withdraw_paper `recall` does the whole offer again: a new draft with every term as it was, its old dates included, made at once, for revise_draft to change and everyone to sign again. Discarding that draft puts the signed copy back. When the person's words do not pick one ("revive it"), offer both.
 - Different terms on an offer of ours that is still a draft, or out for signatures and not yet signed by the other side, is an edit to that offer: revise_draft on its draft, after a recall when it is out.
 - When the deal has no contract recorded and the person wants to change one, the contract's own file is routed first (route_document), and the change follows once that card is approved.
 
@@ -24,10 +24,10 @@ start_change records the change as a proposal on the offer's chain and hands the
 - prepare_to_sign opens paper someone already signed as a packet for the signatures it still needs: the other side's offer, counter or amendment for the person's clients, or the person's own paper, signed outside Turbo Office, for the other side. Opening it signs and sends nothing. Their paper is accepted when the clients have signed it.
 - decide_their_paper turns down their counter or amendment (`decline`), or sets aside one that was made against terms that have since changed (`set_aside`).
 - end_offer ends an offer that is not bound: `rejected` when the side that received it turned it down, `withdrawn` when the side that made it took it back. reopen_offer undoes either, or a decline, at once, while the offer's paper is still in play. Ending our own offer voids its paper, so that one comes back through a recall: a fresh draft, and the offer reopens when it is sent.
-- withdraw_paper pulls our paper back. `recall` returns our sent offer to an editable draft. `void` cancels a counter, an amendment or a standalone signing of ours, and start_change composes a replacement afterwards.
+- withdraw_paper pulls our paper back. `recall` returns our sent offer to an editable draft: by a card while the offer is live, since the other side could still sign it, and at once when it has ended with no contract. `void` cancels a counter, an amendment or a standalone signing of ours, and start_change composes a replacement afterwards.
 - record_execution records, on the person's word, that an instrument was signed outside Turbo Office. `retract` takes a recording back, and `waive_copy` stops asking for the signed copy.
 
-Each of these except reopen_offer stages a card, and its `commits` line says what approving does. Paper the person called signed earlier in the conversation and now asks to pull back is a contradiction, and it is worth raising before any card.
+Each of these except reopen_offer and the recall of an ended offer stages a card, and its `commits` line says what approving does. Paper the person called signed earlier in the conversation and now asks to pull back is a contradiction, and it is worth raising before any card.
 
 ## Ending a bound contract
 

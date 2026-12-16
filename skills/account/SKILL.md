@@ -10,7 +10,7 @@ Who pays depends on the workspace. An agent's own workspace is on Turbo Office P
 What the person changes themselves is in Settings in the app:
 - Profile: name, title, city, phone, email and photo.
 - Organization: licenses, the firm's people and teams, and the brokerage's details.
-- Docs & integrations: email accounts, the AI assistant connection, calendar sync, and association forms (GAR, NC Realtors, Florida Realtors), connected there before that state's forms can be drafted.
+- Docs & integrations: email accounts, the AI assistant connection, calendar sync, and the sign-in for association forms that need one, connected there before that state's forms can be drafted.
 - Notifications: which emails they get.
 - Billing & plan: the plan, seats, the card, invoices and cancelling, for the admin of an agent's own workspace.
 

@@ -3,7 +3,7 @@ name: offer
 description: "In TurboOffice, an offer on a property — from our buyer, or written up on the caller's own listing — \"offer on 155 Main St, 540k, 10-day DD, close in 30\""
 ---
 
-An offer on a home, from the person's buyer or written up on their own listing. It needs the home, and an address is enough: the buyer need not have a deal yet, and a new address is the usual case.
+An offer on a home, from the person's buyer or written up on their own listing. It needs the home, and an address is enough: the buyer need not have a deal yet, and a new address is the usual case. An offer of ours on that home that expired, was not accepted or was withdrawn is done again from its own paper, with every term on it: that is the contract skill's withdraw_paper `recall`, and start_offer begins from nothing.
 
 start_offer creates the offer's draft and hands it to Turbo Office's drafter with the person's request. The drafter finds the home, loads the state's forms, fills the terms the person gave and asks about the ones it still needs. Collecting missing terms is the drafter's part, so the request is best passed early and whole: `request` carries every term they stated, in their words. The start answers within about 25 seconds with the drafter's thread as it stands: often still running, sometimes already done or stopped on a question. get_thread reads on, and revise_draft carries a change, or the answer to a question the drafter asked.
 
