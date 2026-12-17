@@ -9,7 +9,7 @@ A good migration starts with the whole pile. Gather every file for the deal (att
 
 Before anything is committed, tell the person the plan: the deal it goes on (one of theirs, or a new one), the paper it commits and in what order, and what the deal will still owe afterwards, naming what this pile cannot meet. Where the paper and the person disagree, that is a question for them. Commit after their yes.
 
-propose_routing takes the whole plan in one call: `instruments` in the order the paper was signed (the agreement, the contract packet with its counters and addenda, each executed amendment, a termination), each with its files and your reading, and `supporting` for the rest. One card says what approving does to each piece. A card whose reading differs from the plan is the place to stop and say how, and the person's correction goes back with answer_proposal.
+propose_routing takes the whole plan in one call: `instruments` in the order the paper was signed (the agreement, the contract packet with its counters and addenda, each executed amendment, a termination), each with its files and your reading, and `supporting` for the rest. One card says what approving does to each piece. A card whose reading differs from the plan is the place to stop and say how, and the person's correction is propose_routing again with the corrected plan, which replaces the card.
 
 - A sale that already closed is record_closed_deal, with the price, day and commission from the paper; one the paper does not state is asked for. A sale on a deal the person already has is that deal's close.
 - An offer that died, or a counter a later one replaced, is filed with file_to_deal and not routed: it does nothing to the deal.
