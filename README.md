@@ -51,8 +51,11 @@ photos, a listing's views and saves on Zillow, Realtor.com, Redfin and Homes.com
 - At once: blank copies of your forms handed to TurboOffice for a state it has no templates of yours for, as PDFs or
   one zip file. TurboOffice keeps them to make your templates. Nothing goes on a deal or to a client.
 - After you approve a card: what a signed paper does to a deal's record (a contract, an amendment, a termination),
-  a deal's closing, a signature recorded as made outside TurboOffice, a correction to recorded terms, a change to a
-  contract date, and a change of buyers or sellers.
+  a deal's closing, an offer or contract recorded as signed outside TurboOffice, a correction to recorded terms, a
+  change to a contract date, and a change of buyers or sellers. A change of buyers or sellers can void paper they
+  were to sign; the card names it.
+- At once: on paper brought in to be signed, a line recorded as already signed on the paper. Nobody is emailed and
+  the paper is unchanged.
 
 ### Send
 
@@ -65,15 +68,32 @@ Tools can cause TurboOffice to email people.
   - a signed copy of a contract is emailed to everyone on the contract;
   - a CMA report is emailed to a client;
   - a person added to the firm's staff is emailed an invitation;
+  - a buyer or seller added to a deal is emailed a link to the deal, and a seller the disclosure's questions;
+  - a signer added to paper that is out for signatures, or put in another signer's place, is emailed a signing
+    link. Taking a signer off can send the paper on to the signers who were waiting, or finish it, which emails
+    its signers the signed copy;
+  - paper out for signatures is voided or recalled, and its signers are emailed that it was cancelled;
   - a contract is recorded from signed paper, which voids other paper of ours on the deal that can no longer be
     signed. The signers of that paper are emailed that it was cancelled.
 - At once, with no card:
-  - preparing a seller's disclosure emails each seller an invitation to fill it out, and where a listing is set to
-    contact its clients, starting the listing does too;
+  - preparing a seller's disclosure emails each seller an invitation to fill it out. Starting a listing emails
+    nobody;
   - giving a teammate a task emails them once;
   - scheduling a showing notifies the agents on the deal;
-  - handing TurboOffice your blank forms emails the TurboOffice team that they arrived.
+  - moving a listing to Listed shows a notice in TurboOffice to its agents and clients. Nobody is emailed;
+  - handing TurboOffice your blank forms emails the TurboOffice team that they arrived, and you are emailed when
+    your templates are ready.
 - A note to the TurboOffice team about something that went wrong is sent only after you have seen it and said yes.
+
+What decides whether an email goes: no tool has a separate switch for email. An email follows from the action the
+assistant chooses and the people it names, so the assistant decides this from what you ask: who signs a paper, who a
+reminder or a CMA report goes to, which teammate a task is for. A card that sends email names who is emailed before
+you approve it. Two settings change later emails and send nothing themselves:
+
+- a deal's client emails. While they are on, TurboOffice emails the deal's clients on its own: copies of signed
+  paper, and on a listing the seller's disclosure request. Turning them on is a card; turning them off runs at
+  once. A new listing starts with them off. Paper sent for signatures reaches its signers either way;
+- a draft's signing order, set at once. It decides who is emailed first when the draft is sent, not who may sign.
 
 Signing is done by you and your clients in TurboOffice. No tool signs for anyone.
 
@@ -84,12 +104,15 @@ Signing is done by you and your clients in TurboOffice. No tool signs for anyone
     draft, stop adding a person to the firm. Each can be put back;
   - decline an approval card. The card closes and nothing on it is done;
   - take a photo off a listing. It comes back only by adding it again;
+  - discard a draft that was never sent. It is voided and nobody is told. Discarding our own offer, counteroffer
+    or amendment is a card;
   - archive a deal that has nothing out for signatures. Its unsent drafts are voided and its open tasks are
     cancelled. Taking the deal out of the archive does not bring the voided drafts back.
 - After you approve a card:
   - void or recall paper that is out for signatures;
   - end an offer, or turn down the other side's counteroffer or amendment;
-  - take a buyer or seller off a deal, or remove a signer from paper that is out for signatures;
+  - take a buyer or seller off a deal, or remove a signer from paper that is out for signatures. The signing link
+    of a signer who is removed or replaced stops working;
   - archive a deal with paper out for signatures. The paper is voided and its signers are told;
   - record that a contract was terminated;
   - record a contract. Other paper of ours on the deal that can no longer be signed is voided.
@@ -97,11 +120,19 @@ Signing is done by you and your clients in TurboOffice. No tool signs for anyone
 ### Change access
 
 - At once: put someone from the brokerage on a deal's team, which lets them see the deal, or take them off.
-- After you approve a card: add a person to the firm's staff, which gives them a sign-in; add a buyer or seller to a
-  deal; turn on TurboOffice's own emails to a deal's clients.
+- At once: a link for uploading files to one conversation's thread. Anyone holding the link can upload to that
+  thread for an hour with no sign-in.
+- At once: a link to a CMA's client report that anyone holding it can open with no sign-in (see Publish).
+- After you approve a card: add a person to the firm's staff, which gives them a sign-in. The card can make them an
+  admin of the brokerage or team they join: its deals and its people, and for a brokerage its billing and settings.
+- After you approve a card: add a buyer or seller to a deal; add or replace a signer on paper that is out for
+  signatures; turn on TurboOffice's own emails to a deal's clients (turning them off runs at once).
+- After you approve a card: correct a client's email. Where the client has not yet used their account, that changes
+  the email they sign in with and their earlier links stop working.
 - Your own account: the emails you get, your name, title, city, phone and a license's number change at once. Adding
   a license is a card.
-- No tool changes billing, a sign-in, the sign-in email or the brokerage's details.
+- No tool changes your own sign-in, your sign-in email or the brokerage's details. Billing changes only as Pay
+  says.
 
 ### Pay
 
@@ -111,8 +142,10 @@ add a seat to its plan, which is billed when the trial ends. The card says so be
 
 ### Publish
 
-No tool posts a listing to an MLS or to a public website. TurboOffice's pricing agent can make a link to a CMA's
-client report for you to give to a client. Making the link emails nobody.
+No tool posts a listing to an MLS or to a public listing site. TurboOffice's pricing agent can publish a CMA's
+client report at a link, at once: anyone who holds the link opens the report with no sign-in, and nobody is emailed.
+The CMA has one link, and you turn it off under Share in TurboOffice. Emailing a CMA report, which is a card,
+publishes the CMA as it stands for everyone it is already shared with.
 
 ## Connecting
 

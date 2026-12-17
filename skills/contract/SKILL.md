@@ -17,7 +17,7 @@ start_change records the change as a proposal on the offer's chain and hands the
 - More than one amendment of ours can be out at once, and each applies in the order it is signed. A counteroffer of ours is one at a time.
 - An offer of ours that expired has two ways back. A counteroffer keeps the clients' signatures on the offer and asks them to sign one more page. withdraw_paper `recall` does the whole offer again: a new draft with every term as it was, its old dates included, made at once, for revise_draft to change and everyone to sign again. Discarding that draft puts the signed copy back. When the person's words do not pick one ("revive it"), offer both.
 - Different terms on an offer of ours that is still a draft, or out for signatures and not yet signed by the other side, is an edit to that offer: revise_draft on its draft, after a recall when it is out.
-- When the deal has no contract recorded and the person wants to change one, the contract's own file is routed first (route_document), and the change follows once that card is approved.
+- When the deal has no contract recorded and the person wants to change one, the contract's own file is routed first (the route-document skill), and the change follows once that card is approved.
 
 ## Their paper, and pulling ours back
 
@@ -31,7 +31,7 @@ Each of these except reopen_offer and the recall of an ended offer stages a card
 
 ## Ending a bound contract
 
-There are two instruments, and the person's words choose between them: `mutual` when both parties release each other, `unilateral` when one exercises a right it holds. "My buyer wants out" is a situation and not yet a choice, so it is usually a question back, together with whether earnest money was delivered and how it is to be disbursed. start_termination drafts the paper, and records the request it was started with: which instrument, who is terminating, whether earnest money was delivered and how it is disbursed. A change to any of those is start_termination again with `reviseEnvelopeId`, which replaces the draft and its request together; revise_draft changes the paper's wording and leaves the recorded request as it was. record_termination is for a contract the person says already ended outside Turbo Office; approving its card unwinds the deal with no paper. A signed release the person hands over is paper that came in, which is route_document.
+There are two instruments, and the person's words choose between them: `mutual` when both parties release each other, `unilateral` when one exercises a right it holds. "My buyer wants out" is a situation and not yet a choice, so it is usually a question back, together with whether earnest money was delivered and how it is to be disbursed. start_termination drafts the paper, and records the request it was started with: which instrument, who is terminating, whether earnest money was delivered and how it is disbursed. A change to any of those is start_termination again with `reviseEnvelopeId`, which replaces the draft and its request together; revise_draft changes the paper's wording and leaves the recorded request as it was. record_termination is for a contract the person says already ended outside Turbo Office; approving its card unwinds the deal with no paper. A signed release the person hands over is paper that came in, which is the route-document skill.
 
 ## Correcting the record
 
@@ -39,4 +39,4 @@ A correction fixes what the record says the paper contains. It does not change w
 
 A refusal from any of these names the door that works, so it is usually the next step.
 
-Its tools: start_change, withdraw_paper, record_execution, route_document, decide_their_paper, prepare_to_sign, end_offer, reopen_offer, start_termination, record_termination, read_recorded_terms, correct_record.
+Its tools: start_change, withdraw_paper, record_execution, propose_routing, decide_their_paper, prepare_to_sign, end_offer, reopen_offer, start_termination, record_termination, read_recorded_terms, correct_record.

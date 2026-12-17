@@ -14,7 +14,7 @@ act_on_deal acts on one deal. Each action's own line says what it does, whether 
 - A teammate's user id comes from find_teammates.
 - Pricing, commission and the agreement's period are the agreement-terms skill.
 
-Which deal is meant is the person's to say. search_deals finds it by address or client, and "the old one" or "the one with the wrong email" is read against what get_deal shows. A recorded contract puts its deal under contract with its terms and dates, and from then the stage follows the contract: a termination ends it (the contract skill). A deal with no contract recorded is moved under contract, and back, with `stage` (`LISTING_IN_DD` or `BUYER_IN_DD`): the answer says the deal then needs its executed contract and closing date, and route_document records the signed contract when the person has it.
+Which deal is meant is the person's to say. search_deals finds it by address or client, and "the old one" or "the one with the wrong email" is read against what get_deal shows. A recorded contract puts its deal under contract with its terms and dates, and from then the stage follows the contract: a termination ends it (the contract skill). A deal with no contract recorded is moved under contract, and back, with `stage` (`LISTING_IN_DD` or `BUYER_IN_DD`): the answer says the deal then needs its executed contract and closing date, and the route-document skill records the signed contract when the person has it.
 
 change_parties `contact` corrects a seller's or buyer's details on every deal they are on, as a card. An email the client already signs in with is changed by support, and the refusal says where to reach them.
 

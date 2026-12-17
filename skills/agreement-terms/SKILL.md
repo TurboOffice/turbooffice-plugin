@@ -10,7 +10,8 @@ get_pricing reads what the deal is priced on, where its agreement stands, and wh
 act_on_deal `pricing` changes it. `planId` moves the deal to another plan, `overrides` sets an adjustable entry's amount, `termEnd` is the day the period ends, and `formId` puts the agreement on another form; they can go together. What happens follows from where the agreement stands:
 
 - Nothing drafted yet: the change runs at once, and it is written into the agreement when that is prepared.
-- A draft, or an agreement out for signatures: a card replaces it with a new draft on the new terms, and names what is lost (edits made on the draft, signatures collected).
+- A draft staying on its form: the change runs at once on the draft itself. Only the terms the change moves are rewritten, and everything else on the draft, edits included, is kept.
+- A draft moving to another form, or an agreement out for signatures: a card replaces it with a new draft on the new terms, and names what is lost (edits made on the draft, signatures collected).
 - Signed: a card drafts an amendment for the clients to sign, or, with `paper: "agreement"`, a new agreement that replaces the signed one once everyone signs. The deal keeps the terms it has recorded until then.
 
 While an amendment is drafted, another change is refused, and the refusal names the amendment. The drafted paper is sent like any other, and the deal records its terms when everyone has signed.
