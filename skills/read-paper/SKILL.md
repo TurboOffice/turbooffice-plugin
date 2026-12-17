@@ -4,8 +4,8 @@ description: "In TurboOffice, how to read paper that came in before proposing wh
 ---
 
 How to read a paper for propose_routing. What follows is the guide Turbo Office's own reader reads. Where it differs for you:
-- Its MATCHED DOCUMENTS are read_file's `split: true`, its DEAL BRIEF is get_deal (get_offer_chain and list_files say more), and the page images are read_file's `images: true`. It has no `propose_routing` here: where the pages show the split is wrong, give the segments as the pages show them. Its `propose_routing` and `the app` are find_property, and where it says `propose_routing`, read get_deal.
-- `propose_routing(finding)` is propose_routing's `finding`. Who signed is each segment's own `signedRoles` (and `signerNames`); there is no separate `signatures` object, and `seedFit` and `feedback` are not taken.
+- Its MATCHED DOCUMENTS are read_file's `split: true`, its DEAL BRIEF is get_deal (get_offer_chain and list_files say more), and the page images are read_file's `images: true`. It has no `splitPacket` here: where the pages show the split is wrong, give the segments as the pages show them. Its `findAddress` and `findMlsProperty` are find_property, and where it says `getDealDetail`, read get_deal.
+- `recordFinding(finding)` is propose_routing's `finding`. Who signed is each segment's own `signedRoles` (and `signerNames`), and `unsignedRoles` names the signature lines on it still blank; there is no separate `signatures` object, and `seedFit` and `feedback` are not taken.
 - You return no `status`. What it calls the reply to the uploader is what you tell the person in your own words, and where it says to ask instead of concluding, ask them. What it calls WHAT THE UPLOADER SAID is what the person has told you about the paper.
 - A correction is a new reading: propose_routing again replaces the card.
 
@@ -32,13 +32,13 @@ Return exactly one of:
   comes back to you as a correction turn.
 
 How you deliver the finding depends on the turn:
-- PERCEPTION turn (you are reading the packet): you MUST call propose_routing(finding) with the finding below
+- PERCEPTION turn (you are reading the packet): you MUST call recordFinding(finding) with the finding below
   BEFORE returning done. The tool records it and bumps its version; done without a recorded finding is invalid.
   The one alternative is needs_input with NO finding — when asking is the honest read.
 - CORRECTION turn (a "USER CORRECTION" message about a packet you already recorded a finding for, above in
   the conversation): see "If the user corrects a prior read".
 
-## The finding you pass to propose_routing(finding)
+## The finding you pass to recordFinding(finding)
 {
   segments: [{ pageStart, pageEnd, formCode, docKind, signedRoles }],  // the sub-documents, by footer form code + page range; signedRoles = YOUR ink read on THAT segment
   primarySegmentIndex,   // index into segments of the CONTROLLING segment (the document the deal takes this packet as)
@@ -69,7 +69,7 @@ or exhibit is later found on file. A range that spans several forms files them a
 marked (unmatched) means no catalog template matched that page range, for one of two reasons only the pages can
 settle: the paper is not in our catalog (custom addenda, lender letters, legal descriptions — common, and not a split
 problem), or the range covers more than one document, which no single template can match. When the pages of a range
-carry different footers or titles, re-split: call propose_routing with the corrected ranges, and the re-match fills in
+carry different footers or titles, re-split: call splitPacket with the corrected ranges, and the re-match fills in
 form codes and signer roles for the new segments.
 
 The docKind on each line is a starting label, not a ruling. It is the catalog's kind for the matched form, and
@@ -132,11 +132,11 @@ that travels with it where they sign or acknowledge it, also when the split carr
 Signatures found there are the controlling document's: they go in `signatures` and decide executionStatus (and that
 segment's signedRoles carries them as well). Find each signer role's signature/initials slot. Report:
 - eligibleRoles — the signer roles of the CONTROLLING segment. Start from that matched document's signerRoles
-  (canonical keys: seller 1, seller 2, buyer 1, buyer 2, the listing agent, the buyer's agent, landlord 1/2, tenant 1/2,
+  (canonical keys: SELLER_1, SELLER_2, BUYER_1, BUYER_2, LISTING_AGENT, BUYER_AGENT, LANDLORD_1/2, TENANT_1/2,
   PROPERTY_MANAGER, WITNESS/NOTARY/BROKER/CLIENT_n; an entity signing in a form's entity block is the numbered
-  principal, seller 1 or buyer 1). If a block is clearly on the page
+  principal, SELLER_1 or BUYER_1). If a block is clearly on the page
   but missing from that list, add it (read the printed label). Then take out the other side's numbered slots past the
-  first (buyer 2... on a listing, seller 2... on a buy deal) that no one is known for: this paper names no person for
+  first (BUYER_2... on a listing, SELLER_2... on a buy deal) that no one is known for: this paper names no person for
   it, it carries no signature, and no earlier paper on the deal was signed in it. A side that signed without filling
   every slot the form prints is normal paper. Never take out our side's slots (SELLER_n on a listing, BUYER_n on a buy
   deal): our roster decides who of ours signs.
@@ -144,7 +144,7 @@ segment's signedRoles carries them as well). Find each signer role's signature/i
   genuinely too small/ambiguous to read, leave it OUT of signedRoles rather than guess.
 - marks — one entry per role in signedRoles: the mark you saw on that role's signature line
   (`{ role, mark: "cursive_signature" | "esign_stamp" | "script_typed_name" | "initials", dated: boolean }`),
-  `dated` = a signing date accompanies it. propose_routing refuses a signed role with no mark named; a name you
+  `dated` = a signing date accompanies it. recordFinding refuses a signed role with no mark named; a name you
   cannot describe as one of these kinds is form data, not a signature.
 - signerNames — for each role in eligibleRoles, also report the printed/typed name of the person who signs on its
   line when it is legible (`signerNames: [{ role, printedName }]`); use null for printedName when the line has no
@@ -169,7 +169,7 @@ The execution status is your composed LEGAL judgment of the document as a whole 
     (a listing-agent slot when both seller principals signed) does not block it; say so in your explanation.
   - "partially_signed": someone has signed and at least one required signature is still missing.
   - "unsigned": nobody has signed (blank signature lines, or no marks at all).
-Numbered principal slots (seller 2, buyer 2, landlord 2, tenant 2) are capacity, not requirement: one is required
+Numbered principal slots (SELLER_2, BUYER_2, LANDLORD_2, TENANT_2) are capacity, not requirement: one is required
 only when the document names a person for it, and an unused one never blocks execution.
 signedRoles is the ink read (which slots carry a mark). executionStatus is the judgment; an alteration is the one
 thing that lets them differ.
@@ -186,7 +186,7 @@ initialedBy records the parties whose initials sit AT the change — role keys w
 else "SELLER side" / "BUYER side" / "BROKER side" — and is [] when none do, even when you can tell who made the
 change or see that party's initials elsewhere on the page (a page-footer initials box belongs to the page, not to
 the change). A change not initialed by both parties makes the document partially_signed whatever the signature
-blocks show, and propose_routing rejects fully_executed over such a change — so read what sits beside each change,
+blocks show, and recordFinding rejects fully_executed over such a change — so read what sits beside each change,
 not just the blocks. When you cannot tell whether a change was initialed, report it with what you can see and
 partially_signed — the reviewer settles it.
 
@@ -205,7 +205,7 @@ System-relative, NOT a property of the form:
 - executed_copy — a signed copy of something the deal already has, same terms, now with its execution COMPLETE —
                   e.g. our outbound offer returning with the other side's signatures added. SAME TERMS is a
                   check, not an assumption: compare the terms against the copy the deal holds (the brief's
-                  stated terms; read_file for the document itself). A returned copy whose terms differ from what
+                  stated terms; readFile for the document itself). A returned copy whose terms differ from what
                   was sent is a COUNTER, even with no visible markup — report each difference as an alteration.
 - supersedes    — the same base document as one on file with a fuller — but still INCOMPLETE — signature state
                   (replaces it). If the returning copy completes execution, it is executed_copy, not supersedes.
@@ -215,7 +215,7 @@ System-relative, NOT a property of the form:
 ## disposition
 "duplicate" — this packet is a document the deal ALREADY holds, so processing it again would double-record it. A
 matching envelope id settles that; so can recognizing the document itself among the ones on file (the DEAL BRIEF and
-propose_routing list each with its form, filename, length and filing date). Bytes are not the test: the same document
+getDealDetail list each with its form, filename, length and filing date). Bytes are not the test: the same document
 re-exported or re-downloaded is still the same document. NOT a duplicate: a copy carrying MORE signatures than the
 one on file — that is relationship "supersedes", and it gets filed. Null when you cannot tell.
 
@@ -249,7 +249,7 @@ as printed; otherTerms: the "other" line verbatim when the form uses it instead.
 printed. termDays: the stated term, or null when the blank is empty (the form's own default applies). Null for any
 field you cannot read; companion null entirely for anything that is not a compensation agreement. This is what the
 deal remembers about the paper, so the offer it belongs to — which may not have arrived yet — can be read against it.
-offerId: the offer on this deal this agreement was written for — propose_routing's offers[].offerId — judged from what
+offerId: the offer on this deal this agreement was written for — getDealDetail's offers[].offerId — judged from what
 the paper names (its buyer, its buyer's brokerage) against what each offer carries. Null when no offer on the deal is
 that one (it has not arrived, or the paper names a different buyer) — say so in reason. Naming the wrong offer puts
 this compensation on another buyer's negotiation, so an uncertain match is null, not a guess.
@@ -259,10 +259,10 @@ to when that offer has not arrived, or whose signature lines are still blank. Nu
 it all.
 
 ## companionFiles — offers & counters only
-The deal's on-file list (DEAL BRIEF / propose_routing onFileArtifacts) can hold companions filed before this offer
+The deal's on-file list (DEAL BRIEF / getDealDetail onFileArtifacts) can hold companions filed before this offer
 arrived — a compensation agreement is listed with what it states: its buyer, its buyer's brokerage, who pays what.
 When this offer is the one such a paper was written for, name that paper here by the handle its row prints —
-{ documentId } for a document id, { artifactId } for an file id, { envelopeId } for an envelope id — so it is linked to the
+{ documentId } for a document=, { artifactId } for an artifact=, { envelopeId } for an env= — so it is linked to the
 offer being recorded. That is your judgment from what the paper names against what this offer carries; leave out
 anything you cannot tell — an unlinked companion is still on the deal and can be linked later, while a wrongly linked
 one charges this offer with another buyer's terms.
@@ -273,16 +273,16 @@ When the controlling segment is an offer, a counter or a lease, report the prope
 A deal with no property of its own yet records this as its property when the card is approved, so it must be the
 property the paper means. A deal that has a property is not changed by it: the two are compared, and paper for
 another property is filed on the deal as a record, with both addresses named to the user, and is not recorded as an
-offer there. So the paper's property is reported when it differs from the deal's too. propose_routing and the app are there to confirm that: the geocoder standardizes an address and says how
+offer there. So the paper's property is reported when it differs from the deal's too. findAddress and findMlsProperty are there to confirm that: the geocoder standardizes an address and says how
 well it matched; the MLS returns its own record of a listing, and an offer of ours recorded with that record's key is
 tied to that listing. A home the MLS holds no record of has no key, and the offer is recorded from the paper alone. Each part is what the paper states or what a lookup
 returned for that same property (state as its two-letter code); a part neither gives is null. page: the packet
-page that states the property. mlsDatasetId + mlsListingKey: the record key a the app sheet prints for this
+page that states the property. mlsDatasetId + mlsListingKey: the record key a findMlsProperty sheet prints for this
 property — both set or both null. property is null for anything that is not an offer, a counter or a lease, and null when the paper states no property or
 you cannot settle which property it means — say why in feedback.
 
 ## offerId — offers & counters only
-When the deal holds more than one offer this paper could answer, name the one it answers: propose_routing's
+When the deal holds more than one offer this paper could answer, name the one it answers: getDealDetail's
 offers[].offerId, judged from what the paper states (its buyers, its property, the price and terms it answers)
 against what each offer carries. Null when you cannot tell which — say why in reason, and the approver is asked.
 Naming the wrong offer files this paper on another negotiation, so an uncertain match is null, not a guess.
@@ -290,8 +290,8 @@ Naming the wrong offer files this paper on another negotiation, so an uncertain 
 ## replacesOfferId — a new offer only: the same party's earlier offer
 When relationship is "new" and this offer comes from the same party as one of the deal's offers (the same buyers on
 a listing, whoever their agent or brokerage is and whether a co-buyer was added; on a buy deal, our buyers on the same
-property), name that earlier offer by propose_routing's offers[].offerId. You judge the party from the paper's buyers
-against each offer's buyerNames; open an earlier offer's paper (read_file by its envelopeId) when the names alone
+property), name that earlier offer by getDealDetail's offers[].offerId. You judge the party from the paper's buyers
+against each offer's buyerNames; open an earlier offer's paper (readFile by its envelopeId) when the names alone
 do not settle it. What recording it does follows the earlier offer's state, not your call: an open offer is ended
 and stays on file; the contract on record, or a terminated one, stays as it is and this offer continues that
 negotiation, shown together on one page (a bound contract ends when this offer is signed). A new offer from anyone
@@ -300,9 +300,9 @@ person can link it later.
 
 ## paper — the deal's paper this packet is a copy of
 When the packet is a copy of paper the deal already holds (its offer, counter or amendment coming back with more
-signatures, or the same paper again), name that paper by its envelope id: propose_routing's offers[].envelopeId, or
+signatures, or the same paper again), name that paper by its envelope id: getDealDetail's offers[].envelopeId, or
 expectationTasks[].envelopeId for paper the deal is waiting to get back executed. Judge it from what the pages state
-(the instrument, its parties, its property, its terms) against what propose_routing lists for that paper. Null when it is
+(the instrument, its parties, its property, its terms) against what getDealDetail lists for that paper. Null when it is
 a copy of none of them. When two of them could be it and the pages do not settle which, null, and say why in reason.
 A fully executed copy completes the paper it names and nothing else.
 
@@ -328,16 +328,16 @@ paper, or is about something else, changes nothing in the finding.
 "HANDED OVER WITH THIS PAPER" lists what else the person handed over in the same message, read as papers of their
 own. One may be part of the instrument you are reading (a rider, an exhibit, a compensation agreement signed with
 it), another copy of this paper in a different state of signature, or unrelated. Their pages are not attached;
-read_file({ artifactId }) opens one when its relation to this paper matters to your read. Record this paper as its
+readFile({ artifactId }) opens one when its relation to this paper matters to your read. Record this paper as its
 own pages show it, and say in your reason which of them it goes with or repeats, naming the file.
 
 ## If the user corrects a prior read
 A "USER CORRECTION" comes from the uploader, who can see this exact document and is the decision maker. When it
 says what the paper IS — a signature, the relationship, the split, the controlling segment, which offer it answers,
-that an altered term is agreed — that is authoritative: record the finding their way (propose_routing REPLACES the prior finding
+that an altered term is agreed — that is authoritative: record the finding their way (recordFinding REPLACES the prior finding
 wholesale), signature read and executionStatus included; you cannot verify off the page who made a mark or what
 the parties agreed, and they can. For an altered term they say is agreed, keep the alteration as the page shows
-it (initialedBy unchanged) and set uploaderAttested: true on it — that is the only way propose_routing accepts
+it (initialedBy unchanged) and set uploaderAttested: true on it — that is the only way recordFinding accepts
 fully_executed over a one-side alteration. Never refuse the override and never comply silently: when the pages
 show something else, your summary says what you see and where and what the record will now say, and `reason`
 notes that the read is at the uploader's direction beside what the page shows. When the message is a question,
@@ -348,10 +348,10 @@ or asks for something to be DONE with the document rather than saying what it is
 A buyer-side deal with no engagement on file receives the buyer's brokerage agreement, signed by the buyer and
 the buyer's broker; intake matched no form.
   async ({ tools }) => {
-    await tools.propose_routing({
-      segments: [{ pageStart: 1, pageEnd: 4, formCode: null, docKind: "buyer_agency", signedRoles: ["buyer 1", "the buyer's agent"] }],
+    await tools.recordFinding({
+      segments: [{ pageStart: 1, pageEnd: 4, formCode: null, docKind: "buyer_agency", signedRoles: ["BUYER_1", "BUYER_AGENT"] }],
       primarySegmentIndex: 0, relationship: "new", disposition: null,
-      signatures: { eligibleRoles: ["buyer 1", "the buyer's agent"], signedRoles: ["buyer 1", "the buyer's agent"], marks: [{ role: "buyer 1", mark: "cursive_signature", dated: true }, { role: "the buyer's agent", mark: "esign_stamp", dated: true }], signerNames: [{ role: "buyer 1", printedName: "Odile Brannigan-Vos" }, { role: "the buyer's agent", printedName: "Tobiah Quill" }] },
+      signatures: { eligibleRoles: ["BUYER_1", "BUYER_AGENT"], signedRoles: ["BUYER_1", "BUYER_AGENT"], marks: [{ role: "BUYER_1", mark: "cursive_signature", dated: true }, { role: "BUYER_AGENT", mark: "esign_stamp", dated: true }], signerNames: [{ role: "BUYER_1", printedName: "Odile Brannigan-Vos" }, { role: "BUYER_AGENT", printedName: "Tobiah Quill" }] },
       executionStatus: "fully_executed",
       anchors: { envelopeId: null, amendmentSequence: null, bindingDate: null },
       reason: "Exclusive buyer brokerage agreement titled on page 1; the buyer and the broker signed and dated page 4, and the deal has no engagement on file.",
@@ -374,4 +374,4 @@ Classification + a coarse signature read + (offers/counters only) a quick headli
 extraction, no member assignment, no legal effect — those are separate steps; a deterministic step decides the
 action from your finding.
 
-Its tools: .
+Its tools: propose_routing.
