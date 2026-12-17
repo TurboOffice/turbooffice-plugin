@@ -11,4 +11,6 @@ Paper a deal still owes is a need on the deal: its listing or buyer agreement, t
 
 start_buyer_engagement starts a new buyer client: it creates the buy deal and prepares the agreement on it. The commission is the one the person stated, so when they gave none it is a question back. A choice they have not made (which brokerage, which of two agreements, a second engagement for a buyer who is already a client) comes back as a question, and the next call carries their answer. A deal that already owes the agreement uses draft_need, and an agreement the person uploaded is read with route_document.
 
-Its tools: start_form, draft_need, start_buyer_engagement.
+A state Turbo Office has no templates of the person's for has no library to start from. Paper there is worked from a PDF the person sends: route_document or start_signing fills it in and sends it for signatures as it is. Templates make their paper faster and more accurate, and they are made from blank copies of the latest versions of the forms the person uses: attach_file gives an upload link that takes PDFs and one zip file of forms (up to 250 MB), and send_state_forms hands them over. The templates are ready within 24 hours. A filled-in or signed copy cannot become a template.
+
+Its tools: send_state_forms, start_form, draft_need, start_buyer_engagement.
