@@ -6,7 +6,8 @@ documents, tasks and key dates, and help with the work on them. Anything that bi
 for signatures waits for your approval, and signing happens in TurboOffice.
 
 The plugin holds the TurboOffice MCP server (`https://turbooffice.ai/mcp`) and a set of skills. You sign in with your
-TurboOffice account through OAuth.
+TurboOffice account through OAuth, on TurboOffice's own sign-in page: Google, your TurboOffice password, or a 6-digit
+code emailed to you.
 
 ## What the plugin runs, sends and fetches
 
@@ -33,17 +34,22 @@ as an approval card that says what approving does, and nothing happens until you
 ### Read
 
 Deals, offers and their counteroffers, contracts and their dates, filed documents, tasks, appointments, listing
-photos, CMAs and your own account. For people who run a brokerage: its people and their pay terms.
+photos, a listing's views and saves on Zillow, Realtor.com, Redfin and Homes.com, CMAs and your own account. For people who run a brokerage: its people and their pay terms.
 
 ### Create and change
 
 - At once: tasks, appointments, notes, listing photos, a deal's stage, list price and team, a new listing or buyer
   deal, a sale that closed outside TurboOffice recorded as a closed deal, an ended offer reopened, a file you give
-  the assistant filed on a deal, and drafts of offers, counteroffers, amendments, agreements and forms with their
+  the assistant filed on a deal, a document's name, and drafts of offers, counteroffers, amendments, agreements and forms with their
   signers and fields. Drafts are written by TurboOffice's own drafter.
 - At once, on finished paper: a draft made from a signed or filed paper's copy on file, to write on, and that draft
   filed as the paper's copy on file. The earlier copy is kept and can be put back, nothing is sent, and the deal's
   record does not change.
+- At once: a document filed on one of your deals moved to another of your deals. Its open approval cards on the
+  first deal close, and both deals' activity says it moved. Paper a deal's record stands on is not moved. Moving it
+  back undoes the move.
+- At once: blank copies of your forms handed to TurboOffice for a state it has no templates of yours for, as PDFs or
+  one zip file. TurboOffice keeps them to make your templates. Nothing goes on a deal or to a client.
 - After you approve a card: what a signed paper does to a deal's record (a contract, an amendment, a termination),
   a deal's closing, a signature recorded as made outside TurboOffice, a correction to recorded terms, a change to a
   contract date, and a change of buyers or sellers.
@@ -65,7 +71,8 @@ Tools can cause TurboOffice to email people.
   - preparing a seller's disclosure emails each seller an invitation to fill it out, and where a listing is set to
     contact its clients, starting the listing does too;
   - giving a teammate a task emails them once;
-  - scheduling a showing notifies the agents on the deal.
+  - scheduling a showing notifies the agents on the deal;
+  - handing TurboOffice your blank forms emails the TurboOffice team that they arrived.
 - A note to the TurboOffice team about something that went wrong is sent only after you have seen it and said yes.
 
 Signing is done by you and your clients in TurboOffice. No tool signs for anyone.
@@ -113,7 +120,8 @@ See https://turbooffice.ai/docs for how to connect your assistant.
 
 ## Requirements
 
-A TurboOffice account. Request access at https://turbooffice.ai/request-access.
+A TurboOffice account. You can create one while you connect: enter your email on TurboOffice's sign-in page and it
+takes you through signup, then back to the connection.
 
 ## Troubleshooting
 
