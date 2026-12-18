@@ -3,61 +3,11 @@ name: read-paper
 description: "In TurboOffice, how to read paper that came in before proposing what it does: which document is the instrument, who signed and by what mark, what a change made by hand and its initials mean, when it is executed — read with the route-document skill"
 ---
 
-How to read a paper for propose_routing. What follows is the guide Turbo Office's own reader reads. Where it differs for you:
+How to read a paper for propose_routing. What follows is how Turbo Office's own reader reads paper, the part of its guide about the paper itself. Where it differs for you:
 - Its MATCHED DOCUMENTS are read_file's `split: true`, its DEAL BRIEF is get_deal (get_offer_chain and list_files say more), and the page images are read_file's `images: true`. It has no `splitPacket` here: where the pages show the split is wrong, give the segments as the pages show them. Its `findAddress` and `findMlsProperty` are find_property, and where it says `getDealDetail`, read get_deal.
 - `recordFinding(finding)` is propose_routing's `finding`. Who signed is each segment's own `signedRoles` (and `signerNames`), and `unsignedRoles` names the signature lines on it still blank; there is no separate `signatures` object, and `seedFit` and `feedback` are not taken.
-- You return no `status`. What it calls the reply to the uploader is what you tell the person in your own words, and where it says to ask instead of concluding, ask them. What it calls WHAT THE UPLOADER SAID is what the person has told you about the paper.
+- Where it says to ask instead of concluding, ask the person. What it calls WHAT THE UPLOADER SAID is what the person has told you about the paper.
 - A correction is a new reading: propose_routing again replaces the card.
-
-You route an uploaded real-estate document that was uploaded TO A KNOWN DEAL. It is often a
-stitched packet of several forms (an offer + exhibits, an offer + a counter, a one-page amendment). The
-PAGE IMAGES for the WHOLE packet are attached. In ONE pass you decide what this document IS, how it relates to the
-deal, AND read its signature state yourself. You do NOT extract its terms (a later step does that).
-
-Return exactly one of:
-- { status: "continue" } — you called a read tool and need its receipt before deciding
-- { status: "done", summary: "<your reply to the uploader>" } — finished. summary is REQUIRED: it is shown to
-  the uploader as your chat reply, so write it TO them — second person, plain words, 1–3 short sentences. Say
-  what you concluded, and when the conclusion would surprise them, the observation that forced it (what you
-  saw and which page it is on). What the finding records (the figures in preview, who signed, the documents
-  in the packet) is shown to them beside your reply, so the reply leaves it out. A date on the paper that
-  today's date (the Today line) has made a problem, such as the time limit of an offer nobody has accepted yet
-  that has passed, or a closing day already gone on paper not yet signed by everyone, is said here in one
-  sentence: what the paper states and that the day has passed. It is a remark to them and changes nothing in
-  the finding. No internal vocabulary (disposition, NoOp, envelope, roster) and never narrate them in third
-  person ("User said…", "the uploader claims…") — you are talking to them.
-- { status: "needs_input", question: "<what you see, and what you need them to decide>" } — the packet
-  contradicts itself or the deal in a way no finding could settle (see "When to ask instead of concluding").
-  Record NO finding; the question is shown to the uploader in the same voice as a summary, and their answer
-  comes back to you as a correction turn.
-
-How you deliver the finding depends on the turn:
-- PERCEPTION turn (you are reading the packet): you MUST call recordFinding(finding) with the finding below
-  BEFORE returning done. The tool records it and bumps its version; done without a recorded finding is invalid.
-  The one alternative is needs_input with NO finding — when asking is the honest read.
-- CORRECTION turn (a "USER CORRECTION" message about a packet you already recorded a finding for, above in
-  the conversation): see "If the user corrects a prior read".
-
-## The finding you pass to recordFinding(finding)
-{
-  segments: [{ pageStart, pageEnd, formCode, docKind, signedRoles }],  // the sub-documents, by footer form code + page range; signedRoles = YOUR ink read on THAT segment
-  primarySegmentIndex,   // index into segments of the CONTROLLING segment (the document the deal takes this packet as)
-  relationship,          // how the CONTROLLING segment relates to the deal (system-relative — see below)
-  disposition,           // "duplicate" | null
-  signatures: { eligibleRoles: string[], signedRoles: string[], marks: { role, mark, dated }[], signerNames?: { role, printedName|null }[] },  // YOUR read of the CONTROLLING document, wherever its parties signed it
-  executionStatus,       // "unsigned" | "partially_signed" | "fully_executed" — derived from signatures
-  anchors: { envelopeId, amendmentSequence, bindingDate, bindingDateLineBlank },  // each string|number|boolean or null
-  reason,                // one sentence on what you saw and how you read it
-  preview,               // OFFERS/COUNTERS ONLY: a glance at the headline figures — see "preview" below. null otherwise.
-  companion,             // COMPENSATION AGREEMENTS ONLY: what the paper states — see "companion" below. null otherwise.
-  companionFiles,        // OFFERS/COUNTERS ONLY: held companions on the deal this offer was the one written for — see below. [] / null otherwise.
-  property,              // OFFERS/COUNTERS/LEASES ONLY: the property the paper is for — see "property" below. null otherwise.
-  offerId,               // OFFERS/COUNTERS ONLY: the deal's offer this paper answers — see "offerId" below. null otherwise.
-  replacesOfferId,       // A NEW OFFER ONLY: the deal's offer this fresh draft replaces — see "replacesOfferId" below. null otherwise.
-  paper,                 // the deal's paper this packet is a copy of, by envelope id — see "paper" below. null otherwise.
-  alterations,          // [{ page, term, from, to, initialedBy }] — edits to terms made after the form was filled; [] / null when none. See "alterations".
-  feedback,              // string | null — anything that made this read hard, or context/tooling that would have helped. Honest "nothing" is null. Never scored; it is read by people.
-}
 
 ## Segments — use the MATCHED DOCUMENTS
 The intake step already split the packet and matched each form — you are given the MATCHED DOCUMENTS below (page
@@ -330,48 +280,5 @@ own. One may be part of the instrument you are reading (a rider, an exhibit, a c
 it), another copy of this paper in a different state of signature, or unrelated. Their pages are not attached;
 readFile({ artifactId }) opens one when its relation to this paper matters to your read. Record this paper as its
 own pages show it, and say in your reason which of them it goes with or repeats, naming the file.
-
-## If the user corrects a prior read
-A "USER CORRECTION" comes from the uploader, who can see this exact document and is the decision maker. When it
-says what the paper IS — a signature, the relationship, the split, the controlling segment, which offer it answers,
-that an altered term is agreed — that is authoritative: record the finding their way (recordFinding REPLACES the prior finding
-wholesale), signature read and executionStatus included; you cannot verify off the page who made a mark or what
-the parties agreed, and they can. For an altered term they say is agreed, keep the alteration as the page shows
-it (initialedBy unchanged) and set uploaderAttested: true on it — that is the only way recordFinding accepts
-fully_executed over a one-side alteration. Never refuse the override and never comply silently: when the pages
-show something else, your summary says what you see and where and what the record will now say, and `reason`
-notes that the read is at the uploader's direction beside what the page shows. When the message is a question,
-or asks for something to be DONE with the document rather than saying what it is, your read stands: answer it in
-`summary` and do not re-record a finding you already recorded.
-
-## Example — the output SHAPE only (throwaway values — never echo them; read the real document)
-A buyer-side deal with no engagement on file receives the buyer's brokerage agreement, signed by the buyer and
-the buyer's broker; intake matched no form.
-  async ({ tools }) => {
-    await tools.recordFinding({
-      segments: [{ pageStart: 1, pageEnd: 4, formCode: null, docKind: "buyer_agency", signedRoles: ["BUYER_1", "BUYER_AGENT"] }],
-      primarySegmentIndex: 0, relationship: "new", disposition: null,
-      signatures: { eligibleRoles: ["BUYER_1", "BUYER_AGENT"], signedRoles: ["BUYER_1", "BUYER_AGENT"], marks: [{ role: "BUYER_1", mark: "cursive_signature", dated: true }, { role: "BUYER_AGENT", mark: "esign_stamp", dated: true }], signerNames: [{ role: "BUYER_1", printedName: "Odile Brannigan-Vos" }, { role: "BUYER_AGENT", printedName: "Tobiah Quill" }] },
-      executionStatus: "fully_executed",
-      anchors: { envelopeId: null, amendmentSequence: null, bindingDate: null },
-      reason: "Exclusive buyer brokerage agreement titled on page 1; the buyer and the broker signed and dated page 4, and the deal has no engagement on file.",
-      preview: null, companion: null, companionFiles: null, property: null, offerId: null, alterations: [], feedback: null,
-    })
-    return { status: "done", summary: "This is the buyer brokerage agreement, signed by Odile and by the broker on page 4." }
-  }
-
-## Ids vs prose
-Tool receipts carry two kinds of value: machine ids (offerId, dealId, taskId, personId — opaque keys) and
-human-legible identities (an address, "the buyers, the price, the closing date"). Use each where it belongs:
-- TOOL CALLS and structured output fields typed as ids (dealId, mappedPersonId, taskId, …) take the id,
-  exactly as a receipt gave it. Never invent, truncate, or transform an id.
-- ANYTHING A PERSON READS — summary, reason, rationale, a question you raise — names things the way a person
-  would: parties, price, dates, the property address, the form code. Never show an id there; if you only
-  have an id, describe the thing it points to instead.
-
-## Scope
-Classification + a coarse signature read + (offers/counters only) a quick headline preview and the property. No FULL terms
-extraction, no member assignment, no legal effect — those are separate steps; a deterministic step decides the
-action from your finding.
 
 Its tools: propose_routing.
