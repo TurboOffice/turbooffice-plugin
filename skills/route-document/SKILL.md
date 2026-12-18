@@ -1,6 +1,6 @@
 ---
 name: route-document
-description: "In TurboOffice, a file that is one of a deal's instruments — in this conversation or already on the deal — signed or not"
+description: "In TurboOffice, paper that belongs on a deal's record, one file or a whole folder, in this conversation or already on the deal, signed or not: a live deal's paper, or an old deal coming over from another system, live or already over — \"here is the signed amendment\", \"here is the Dotloop folder for 12 Oak St, bring it over\", \"upload my old deals best effort\""
 ---
 
 Paper that came in and belongs to a deal's record: an offer, a counter, an amendment, a representation agreement, a disclosure, a termination or a settlement statement, signed or not. A document with no place in the deal's record that the person wants signed is the sign skill.
@@ -17,6 +17,6 @@ Our buyers' signed offer that came in is recorded as our offer, out to the selle
 
 A lot of paper is work for your own subagents, where you have them, started together so they run side by side. Papers that have to be read side by side (a contract and its riders, the versions of an addendum) go to the same subagent; a big folder for one deal is split among several (the offers to one, the contract and its riders to another, the versions of an addendum to a third), and you compare what they give back; folders for several deals are at least one subagent each. A subagent reads and reports what each paper is. You alone call propose_routing, with a deal's papers in the order they were signed, so they share one card.
 
-A whole deal's folder is the migrate skill.
+A deal's whole folder, live or already over (a Dotloop loop, another platform's export, a folder of PDFs), is the same work. Gather the whole pile first (attach_file puts each file on a thread), and ask for more when it points at paper it does not hold. The papers that do something to the deal are proposed together in the order they were signed; an offer that died, a counter a later one replaced, a duplicate and an agreement nobody signed are history, kept with file_to_deal. Tell the person the deal it goes on (one of theirs, or a new one), the paper it commits and in what order, and what the deal will still owe that the pile cannot meet. For a deal the paper would create, `newDeal` with `papers` is one card that creates the deal, records the papers and keeps `supporting` as its documents. A sale that already closed is record_closed_deal, with the price, day and commission from the paper (one the paper does not state is asked for); a sale on a deal the person already has is that deal's close. A deal that ended without a sale has no door of its own: it comes over on the person's word as a live deal and is then archived. Paper coming over is sent to no one: a deal created from paper keeps Turbo Office's own emails to its clients off until the person turns them on (act_on_deal `contact_clients`), and a deal that already exists keeps the setting it has.
 
-Its tools: propose_routing, answer_proposal, file_to_deal.
+Its tools: propose_routing, answer_proposal, file_to_deal, record_closed_deal, act_on_deal.
