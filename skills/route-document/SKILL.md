@@ -15,7 +15,7 @@ file_to_deal keeps a file on a deal without reading it, and moves a document fil
 
 Our buyers' signed offer that came in is recorded as our offer, out to the sellers. Getting it to the sellers is then one of two things: forwarding the paper as it is, which no tool here does, or collecting the sellers' signatures on the same paper with prepare_to_sign. When the person's words do not say which, ask. The other side's offer, counter or amendment that came in signed by them is recorded as theirs, and the person's clients accept it by signing that same paper: once it is recorded, prepare_to_sign opens it for their signatures.
 
-A lot of paper is work for your own subagents, where you have them: one reads a transaction's papers together (the contract, its riders and the changes made after it) and gives you back what each paper is; folders for several deals are one subagent each. A subagent reads and reports. You alone call propose_routing, with a deal's papers in the order they were signed, so they share one card.
+A lot of paper is work for your own subagents, where you have them, started together so they run side by side. Papers that have to be read side by side (a contract and its riders, the versions of an addendum) go to the same subagent; a big folder for one deal is split among several (the offers to one, the contract and its riders to another, the versions of an addendum to a third), and you compare what they give back; folders for several deals are at least one subagent each. A subagent reads and reports what each paper is. You alone call propose_routing, with a deal's papers in the order they were signed, so they share one card.
 
 A whole deal's folder is the migrate skill.
 
