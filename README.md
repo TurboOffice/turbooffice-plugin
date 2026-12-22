@@ -54,6 +54,7 @@ photos, a listing's views and saves on Zillow, Realtor.com, Redfin and Homes.com
   a deal's closing, an offer or contract recorded as signed outside TurboOffice, a correction to recorded terms, a
   change to a contract date, and a change of buyers or sellers. A change of buyers or sellers can void paper they
   were to sign; the card names it.
+- At once: the assistant's own reading of a paper, stored so it can point to it later. The deal does not change.
 - At once: on paper brought in to be signed, a line recorded as already signed on the paper. Nobody is emailed and
   the paper is unchanged.
 
@@ -106,6 +107,9 @@ Signing is done by you and your clients in TurboOffice. No tool signs for anyone
   - take a photo off a listing. It comes back only by adding it again;
   - discard a draft that was never sent. It is voided and nobody is told. Discarding our own offer, counteroffer
     or amendment is a card;
+  - take off a deal an offer, or a contract's latest amendment, that was recorded from an uploaded paper by mistake.
+    The paper is kept and marked voided, an unsent packet prepared for that offer is discarded, and nobody is
+    emailed. Handing the file over again puts it back. Where the offer is the deal's contract, it is a card;
   - archive a deal that has nothing out for signatures. Its unsent drafts are voided and its open tasks are
     cancelled. Taking the deal out of the archive does not bring the voided drafts back.
 - After you approve a card:
@@ -115,6 +119,7 @@ Signing is done by you and your clients in TurboOffice. No tool signs for anyone
     of a signer who is removed or replaced stops working;
   - archive a deal with paper out for signatures. The paper is voided and its signers are told;
   - record that a contract was terminated;
+  - take a contract recorded by mistake off a deal;
   - record a contract. Other paper of ours on the deal that can no longer be signed is voided.
 
 ### Change access
