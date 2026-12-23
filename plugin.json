@@ -98,7 +98,7 @@
         "commerce_description": "The plugin does not offer purchases or process payments. It connects to an existing TurboOffice account."
       },
       "publication": {
-        "release_notes": "What's new in 1.4.0: ChatGPT can help a brokerage bring on an agent. It records the person, prepares their contractor agreement for signature, and adds them to your staff once you approve. It can also read and record an agent's pay terms with the brokerage, and says back what a closing would pay so you can check them.",
+        "release_notes": "What's new in 1.5.0: Ask ChatGPT about your TurboOffice plan and what setup is still open, or have it change which emails you get and your profile details. ChatGPT can also help a brokerage bring on an agent. It records the person, prepares their contractor agreement for signature, and adds them to your staff once you approve. It can also read and record an agent's pay terms with the brokerage, and says back what a closing would pay so you can check them.",
         "countries": [
           "US"
         ]

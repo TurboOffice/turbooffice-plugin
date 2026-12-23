@@ -8,9 +8,15 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationUrl": "https://turbooffice.ai/oauth/authorize",
+            "tokenUrl": "https://turbooffice.ai/oauth/token",
+            "registrationUrl": "https://turbooffice.ai/oauth/register",
+            "authorizationServerBase": "https://turbooffice.ai",
+            "resource": "https://turbooffice.ai/mcp",
             "client": {
               "mode": "dcr"
             },
+            "baseScopes": [],
             "defaultScopes": [
               "work:read",
               "work:write",
