@@ -1,7 +1,7 @@
 {
   "name": "turbooffice",
-  "version": "1.5.0",
-  "description": "Work your real estate deals in TurboOffice from Claude: offers, contracts, documents, tasks and what each deal still needs. Its tools read and change your deals, and can email your clients and teammates. Sending paper for signatures, voiding paper that is out for signatures, ending an offer and recording a contract wait for your approval.",
+  "version": "1.5.1",
+  "description": "For US real estate agents: draft offers, contracts and CMAs, and track every deal to closing in TurboOffice. Its tools read and change your deals, and can email your clients and teammates. Sending paper for signatures, voiding paper that is out for signatures, ending an offer and recording a contract wait for your approval.",
   "author": {
     "name": "TurboOffice Technologies, Inc.",
     "email": "parker@turbooffice.ai",
@@ -13,13 +13,20 @@
   "keywords": [
     "turbooffice",
     "real-estate",
-    "transactions",
+    "real-estate-agent",
+    "transaction-management",
+    "listings",
     "offers",
     "contracts",
+    "cma",
+    "e-signature",
     "brokerage",
     "mcp"
   ],
   "privacyPolicyUrl": "https://turbooffice.ai/privacy",
   "icon": "./assets/icon.png",
-  "supportUrl": "https://turbooffice.ai/docs/support"
+  "supportUrl": "https://turbooffice.ai/docs/support",
+  "documentationUrl": "https://turbooffice.ai/docs/connect/claude",
+  "displayName": "TurboOffice",
+  "termsOfServiceUrl": "https://turbooffice.ai/terms"
 }

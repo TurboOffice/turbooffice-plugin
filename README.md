@@ -1,9 +1,9 @@
 # TurboOffice plugin
 
-TurboOffice is a platform real estate agents and brokerages use to run listings and buyer deals from the agreement
-through closing. This plugin connects your AI assistant to your TurboOffice account, so it can read your deals,
-documents, tasks and key dates, and help with the work on them. Anything that binds a contract or sends documents
-for signatures waits for your approval, and signing happens in TurboOffice.
+TurboOffice is transaction management for US real estate agents, brokers and their teams. This plugin lets your AI
+assistant draft offers, counteroffers, amendments and listing agreements on your state REALTOR® association's forms
+(Georgia, North Carolina and Florida), build a CMA where your MLS is connected, and track each deal through closing.
+Sending paper for signatures and recording a contract wait for your approval, and signing happens in TurboOffice.
 
 The plugin holds the TurboOffice MCP server (`https://turbooffice.ai/mcp`) and a set of skills. You sign in with your
 TurboOffice account through OAuth, on TurboOffice's own sign-in page: Google, your TurboOffice password, or a 6-digit

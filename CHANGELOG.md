@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1
+
+- The listing says who TurboOffice is for and what it drafts. Nothing changes in how the assistant works.
+
 ## 1.4.0
 
 - The assistant can help a brokerage bring on an agent: it records the person, prepares their contractor agreement for signature, and adds them to the brokerage's staff once an admin approves.
